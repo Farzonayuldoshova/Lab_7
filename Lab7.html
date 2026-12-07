@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Lab 7</title>
+</head>
+
+<body>
+
+    <h1>JavaScript Exercises</h1>
+
+    <hr>
+
+    <h2>Question 1: Addition</h2>
+
+    <form onsubmit="addNumbers(event)">
+
+        <label>Enter First Number:</label>
+        <input type="number" id="first">
+
+        <br><br>
+
+        <label>Enter Second Number:</label>
+        <input type="number" id="second">
+
+        <br><br>
+
+        <button type="submit">Calculate Sum</button>
+
+    </form>
+
+    <p id="answer1"></p>
+
+    <hr>
+
+    <h2>Question 2: Student Details</h2>
+
+    <form onsubmit="showStudent(event)">
+
+        <label>Name:</label>
+        <input type="text" id="name">
+
+        <br><br>
+
+        <label>Student ID:</label>
+        <input type="text" id="studentId">
+
+        <br><br>
+
+        <label>Programme:</label>
+
+        <select id="course">
+            <option value="FIA">FIA</option>
+            <option value="FIC">FIC</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="answer2"></p>
+
+    <hr>
+
+    <h2>Question 3: Personal Details</h2>
+
+    <form onsubmit="showDetails(event)">
+
+        <label>Your Full Name:</label>
+        <input type="text" id="fullName">
+
+        <br><br>
+
+        <label>Your Age:</label>
+        <input type="number" id="yourAge">
+
+        <br><br>
+
+        <button type="submit">Display Information</button>
+
+    </form>
+
+    <p id="answer3"></p>
+
+    <hr>
+
+    <script>
+
+        function addNumbers(event) {
+
+            event.preventDefault();
+
+            let num1 = Number(document.getElementById("first").value);
+            let num2 = Number(document.getElementById("second").value);
+
+            let total = num1 + num2;
+
+            document.getElementById("answer1").innerHTML =
+                "The total is: " + total;
+
+        }
+
+
+        function showStudent(event) {
+
+            event.preventDefault();
+
+            let studentName = document.getElementById("name").value;
+            let studentId = document.getElementById("studentId").value;
+            let courseName = document.getElementById("course").value;
+
+            document.getElementById("answer2").innerHTML =
+                "Name: " + studentName + "<br>" +
+                "Student ID: " + studentId + "<br>" +
+                "Programme: " + courseName;
+
+        }
+
+
+        function showDetails(event) {
+
+            event.preventDefault();
+
+            let personName = document.getElementById("fullName").value;
+            let personAge = document.getElementById("yourAge").value;
+
+            document.getElementById("answer3").innerHTML =
+                "Hello " + personName + ", you are " + personAge + " years old.";
+
+        }
+
+    </script>
+
+</body>
+</html>
+
